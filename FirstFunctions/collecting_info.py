@@ -4,6 +4,9 @@ from Patterns.errors import PatternError, WinError, http_error
 
 
 def channel_name(video_id, youtube):
+    error = None
+    items = []
+
     while True:
         try:
             name = youtube.videos().list(
@@ -12,6 +15,7 @@ def channel_name(video_id, youtube):
             ).execute()
 
             items = name.get("items", [])
+            break
 
 
         except HttpError as exc:
@@ -38,6 +42,8 @@ def channel_name(video_id, youtube):
 def collect_comments(video_id, search_terms, which_order, youtube, choice_reply):
     comments = []
     next_page_token = None
+    error = None
+
 
     search_terms_lower = [term.lower() for term in search_terms]
 
@@ -53,10 +59,6 @@ def collect_comments(video_id, search_terms, which_order, youtube, choice_reply)
             ).execute()
 
             next_page_token = request.get("nextPageToken")
-
-            if not next_page_token:
-                break
-
 
             for item in request["items"]:
                 
@@ -82,7 +84,9 @@ def collect_comments(video_id, search_terms, which_order, youtube, choice_reply)
                         "updated_at": snippet["updatedAt"],
                         "replies": []
                     })
-        
+
+            if not next_page_token:
+                break
         
         except HttpError as exc:
             error = http_error(exc)

@@ -4,6 +4,9 @@ from Patterns.errors import PatternError, WinError, http_error
 
 
 def collect_stats(youtube, video_ids):
+    statrequest = []
+    error = None
+    
     while True:
         try:
             statrequest = []
@@ -17,7 +20,7 @@ def collect_stats(youtube, video_ids):
 
                 statrequest.extend(statrequest_videos["items"])
             
-        
+            break
         
         except HttpError as exc:
             error = http_error(exc)

@@ -6,6 +6,10 @@ from Patterns.errors import PatternError, WinError, http_error
 
 
 def collect_channel_info(youtube, for_id, for_handle):
+    error = None
+    snistics = None
+    uploads_videos = None
+    
     while True:
         try:
             request = youtube.channels().list(
@@ -17,7 +21,7 @@ def collect_channel_info(youtube, for_id, for_handle):
             if request.get("items"):
                 channel_id = request["items"][0]["id"]
             else:
-                raise ValueError
+                raise ValueError("Channel not found")
             
             snippet = request["items"][0]["snippet"]
             statistics = request["items"][0]["statistics"]
@@ -40,6 +44,7 @@ def collect_channel_info(youtube, for_id, for_handle):
             }
 
             uploads_videos = request["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+            break
         
 
         except HttpError as exc:
@@ -64,6 +69,9 @@ def collect_channel_info(youtube, for_id, for_handle):
     
     
 def search_channel_videos(youtube, snistics, keywords, ageAfter, ageBefore, duration, maximum, which_order, dimension):
+    error = None
+    video_ids = []
+
     while True:
         try:
             video_ids = []
@@ -98,6 +106,8 @@ def search_channel_videos(youtube, snistics, keywords, ageAfter, ageBefore, dura
 
                 if not next_page_token or len(video_ids) >= maximum:
                     break
+
+            break
         
 
         except HttpError as exc:
@@ -117,6 +127,9 @@ def search_channel_videos(youtube, snistics, keywords, ageAfter, ageBefore, dura
     
 
 def collect_popular_videos(youtube, uploads_videos):
+    error = None
+    video_ids = []
+
     while True:
         try:
             video_ids = []
@@ -129,7 +142,8 @@ def collect_popular_videos(youtube, uploads_videos):
 
             for item in collection["items"]:
                 video_ids.append(item["contentDetails"]["videoId"])
-            
+
+            break
 
 
         except HttpError as exc:

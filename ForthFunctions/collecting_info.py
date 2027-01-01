@@ -142,6 +142,8 @@ def collect_videos_of_playlist(youtube, playlist_URL):
     
 
 def collect_your_playlists(youtube):
+    statrequest = []
+
     while True:
         try:
             statrequest = []
@@ -162,7 +164,7 @@ def collect_your_playlists(youtube):
                 if not next_page_token:
                     break
 
-           
+            break
 
         except HttpError as exc:
             error = http_error(exc)

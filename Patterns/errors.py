@@ -35,10 +35,10 @@ def http_error(exc):
                 issue = "Forbidden. Comments of the video are disabled."
 
             elif reason == "quotaExceeded":
-                print(f"\n\u001b[31mError {status}: Forbidden. You exceeded your YouTube API quota.\u001b[0m")
+                issue = "Forbidden. You exceeded your YouTube API quota."
 
             else:
-                issue = "Forbidden." + f"Reason: {reason}." if reason else ""
+                issue = "Forbidden." + (f" Reason: {reason}." if reason else "")
                 
         case 404:
             issue = "Not Found. Probably, the requested video does not exist."

@@ -68,7 +68,7 @@ def launcherHistory():
                 
             return selected, False
 
-    except ValueError:
+    except ValueError, FileNotFoundError:
         if not json_path.exists():
             clear()
             print("No history found.")

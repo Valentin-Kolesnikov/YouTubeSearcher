@@ -41,7 +41,7 @@ def open_history_json(json_path, selected):
         print(f"\n{session['time_action']} | {session['action']}")
         if session["data"]:
             for key, value in session["data"].items():
-                other_key = COMMENT_NAMES.get(key)
+                other_key = COMMENT_NAMES.get(key, key)
 
                 if isinstance(value, dict):
                     print(f"    {other_key}")
@@ -50,7 +50,7 @@ def open_history_json(json_path, selected):
 
                 elif isinstance(value, list):
                     print(f"    {other_key}")
-                    print(f"        {', '.join(value)}")
+                    print(f"        {', '.join(str(v) for v in value)}")
 
                 else:
                     print(f"    {other_key} {value}")

@@ -75,7 +75,7 @@ def youtube_OAuth2():
             return {}, True
         
         
-        except TransportError, WinError:
+        except TransportError, WinError, OSError:
 
             internet_available()
 

@@ -2,6 +2,12 @@ from Patterns.fileCalendar import age_calendar
 
 
 def search_engine(playlist_enabled=False):
+    which_order = "relevance"
+    dimension = "any"
+    ageBefore = None
+    ageAfter = None
+    duration = "any"
+    
     keywords = input("\nEnter a request on YouTube: ").strip()
 
     while True:
@@ -130,6 +136,8 @@ def search_engine(playlist_enabled=False):
                             else:
                                 duration = input("\nEnter again: ").strip()
 
+                        break
+
                     elif durationQ == "n":
                         duration = "any"
                         break
@@ -137,16 +145,9 @@ def search_engine(playlist_enabled=False):
                     else:
                         durationQ = input("\nEnter again: ").strip().lower()
 
-                    break
-
-            break    
+            break
         
         elif filterQ == "n":
-            which_order = "relevance"
-            dimension = "any"
-            ageBefore = None
-            ageAfter = None
-            duration = "any"
             break
 
         else:

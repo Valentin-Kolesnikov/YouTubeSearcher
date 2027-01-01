@@ -125,8 +125,8 @@ def save_docx(parsed_videos, keywords, region=None):
             p.add_run(f"https://www.youtube.com/channel/{info['channelId']}")
 
             if info['description']:
-                p.add_run("Channel URL: ").bold = True
-                p.add_run(f"\nDescription:\n=================================\n{info['description']}\n=================================")
+                p.add_run("\nDescription: ").bold = True
+                p.add_run(f"\n\n=================================\n{info['description']}\n=================================")
         
 
         doc.save(full_path)
